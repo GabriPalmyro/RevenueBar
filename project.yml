@@ -1,0 +1,51 @@
+name: RevenueBar
+options:
+  bundleIdPrefix: com.gabrielpalmyro
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ${DEVELOPMENT_TEAM}
+    CODE_SIGN_STYLE: Automatic
+targets:
+  RevenueBar:
+    type: application
+    platform: macOS
+    sources: [App, Shared]
+    entitlements:
+      path: App/RevenueBar.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.temporary-exception.files.home-relative-path.read-write: [/Library/Application Support/RevenueBar/]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gabrielpalmyro.revenuebar
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.1.0"
+        CURRENT_PROJECT_VERSION: "2"
+    dependencies:
+      - target: RevenueWidget
+  RevenueWidget:
+    type: app-extension
+    platform: macOS
+    sources: [Widget, Shared]
+    entitlements:
+      path: Widget/RevenueWidget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.temporary-exception.files.home-relative-path.read-write: [/Library/Application Support/RevenueBar/]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gabrielpalmyro.revenuebar.widget
+        MARKETING_VERSION: "1.1.0"
+        CURRENT_PROJECT_VERSION: "2"
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Receita
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
