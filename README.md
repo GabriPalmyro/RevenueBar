@@ -6,17 +6,13 @@ Feito em SwiftUI + WidgetKit. Sem servidor: o widget fala direto com a API v2 do
 
 ## Instalar
 
-Precisa de macOS 14+, Xcode e um Apple ID logado no Xcode (Settings > Accounts). A conta gratuita serve.
+1. Baixe o `RevenueBar-x.y.z.zip` da [última versão](https://github.com/GabriPalmyro/RevenueBar/releases/latest).
+2. Descompacte e arraste o **RevenueBar** para a pasta Aplicativos.
+3. Abra o app. Requer macOS 14 ou mais.
 
-```bash
-git clone https://github.com/GabriPalmyro/RevenueBar.git
-cd RevenueBar
-./install.sh
-```
+O app é assinado e notarizado pela Apple (Developer ID), então abre sem avisos.
 
-O script pede o Team ID (aparece na lista) e instala em `/Applications`.
-Não há binário pronto: o app é assinado com o seu Apple ID, e é isso que deixa o macOS aceitar o widget.
-Com conta gratuita a assinatura expira em cerca de 7 dias; rode `./install.sh` de novo para renovar.
+Compilar você mesmo: com Xcode e um Apple ID logado, rode `./install.sh` na pasta do projeto.
 
 ## Usar
 
