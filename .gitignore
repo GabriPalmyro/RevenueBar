@@ -4,3 +4,4 @@ DerivedData/
 *.xcodeproj/xcuserdata/
 server/data/
 *.xcodeproj
+*.zip
